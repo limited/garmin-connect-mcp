@@ -1,0 +1,14 @@
+services:
+  garmin-open-mcp:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      GARMIN_MCP_PUBLIC_URL: ${GARMIN_MCP_PUBLIC_URL:-http://localhost:8000}
+      GARMIN_MCP_LOG_LEVEL: ${GARMIN_MCP_LOG_LEVEL:-INFO}
+    volumes:
+      - garmin-data:/data
+
+volumes:
+  garmin-data:

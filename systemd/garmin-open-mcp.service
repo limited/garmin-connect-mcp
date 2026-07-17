@@ -1,0 +1,25 @@
+[Unit]
+Description=Garmin Open MCP server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=exedev
+Group=exedev
+WorkingDirectory=/home/exedev/garmin-open-mcp
+Environment=GARMIN_MCP_PUBLIC_URL=https://garmin-mcp.exe.xyz
+Environment=GARMIN_MCP_HOST=0.0.0.0
+Environment=GARMIN_MCP_PORT=8000
+Environment=GARMIN_MCP_LOG_LEVEL=INFO
+ExecStart=/home/exedev/garmin-open-mcp/.venv/bin/garmin-open-mcp serve
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/exedev/.local/share/garmin-open-mcp
+
+[Install]
+WantedBy=multi-user.target
