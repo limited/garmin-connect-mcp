@@ -1,5 +1,7 @@
 # Garmin Open MCP
 
+[![CI](https://github.com/limited/garmin-connect-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/limited/garmin-connect-mcp/actions/workflows/ci.yml)
+
 An unofficial, free, self-hosted bridge from Garmin Connect to MCP clients and ChatGPT mobile.
 
 > **Not affiliated with or endorsed by Garmin.** This project uses undocumented Garmin Connect consumer endpoints. They can change or stop working without notice.
