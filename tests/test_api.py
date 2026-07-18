@@ -49,6 +49,10 @@ def test_api_requires_key(tmp_path: Path) -> None:
         response = client.get("/api/v1/status", headers={"X-API-Key": "test-secret"})
         assert response.status_code == 200
         assert response.json()["connected"] is False
+        bearer_response = client.get(
+            "/api/v1/status", headers={"Authorization": "Bearer test-secret"}
+        )
+        assert bearer_response.status_code == 200
 
 
 def test_mcp_requires_bearer_key(tmp_path: Path) -> None:

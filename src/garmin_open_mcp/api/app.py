@@ -78,9 +78,17 @@ def create_app(container: Container | None = None) -> FastAPI:
 
     api_key_header = APIKeyHeader(name="X-API-Key", auto_error=False)
 
-    async def require_api_key(key: str | None = Security(api_key_header)) -> None:
-        if not key or not secrets.compare_digest(key, api_key):
-            raise HTTPException(status_code=401, detail="Missing or invalid X-API-Key")
+    async def require_api_key(request: Request, key: str | None = Security(api_key_header)) -> None:
+        authorization = request.headers.get("Authorization", "")
+        bearer_key = (
+            authorization.removeprefix("Bearer ") if authorization.startswith("Bearer ") else None
+        )
+        supplied = key or bearer_key
+        if not supplied or not secrets.compare_digest(supplied, api_key):
+            raise HTTPException(
+                status_code=401,
+                detail="Missing or invalid API key; use X-API-Key or Authorization: Bearer",
+            )
 
     router = APIRouter(prefix="/api/v1", dependencies=[Depends(require_api_key)])
 
