@@ -186,6 +186,14 @@ uv run pytest
 
 Tests use fake Garmin responses and never contact Garmin.
 
+## Troubleshooting
+
+### Login prints `mobile+cffi returned 429`
+
+`python-garminconnect` tries several login strategies. Garmin may rate-limit one or more strategies by IP address while a later widget or portal strategy still succeeds. If the command ends with `Connected:` and `garmin-open-mcp status --verify` reports `connected: true`, the saved session is valid.
+
+Do not repeatedly run `login` after success. Normal server requests load and refresh the saved token session instead of performing another password login. If every strategy is rate-limited and no token is saved, stop retrying and wait for Garmin's cooldown.
+
 ## Security model
 
 - This is designed as a single-user service.

@@ -63,6 +63,10 @@ def login(
         password = ""
     typer.echo(f"Connected: {result.get('display_name') or email}")
     typer.echo(f"Tokens stored at {container.settings.tokenstore_path}")
+    typer.echo(
+        "Authentication succeeded. Any strategy-specific 429 warnings above mean "
+        "a fallback login strategy was rate-limited; a later strategy succeeded."
+    )
 
 
 @app.command()
